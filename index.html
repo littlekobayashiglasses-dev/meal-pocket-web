@@ -734,11 +734,41 @@ dialog .field:not([type="file"]):hover,dialog textarea:hover,dialog select:not(.
 #startConditions #startConfirm:hover{background:#a9361b}
 @media(max-width:720px){#startConditions .start-fields{gap:10px}#startConditions .start-location-card .start-place-badge{font-size:clamp(18px,5.8vw,25px);margin:12px 0 10px}#startConditions .start-location-hint{font-size:13px}#startConditions .start-choice-field{padding:12px 9px}#startConditions #startConfirm{width:min(100%,260px)}}
 
+
+/* Draw conditions: a compact journey sheet within the established navy palette. */
+#startConditions{padding:clamp(20px,3.2vw,38px);border-radius:18px;background:#19243c;color:#f8fafc}
+#startConditions .start-back{color:#ffd0b3;font-weight:700}
+#startConditions .start-back:hover{color:#fff}
+#startConditions>h2{margin:18px 0 8px;color:#fff;font-size:clamp(29px,3.5vw,39px);line-height:1.18;letter-spacing:0}
+#startConditions>p{margin:0;color:#c6d3e6;font-size:16px;line-height:1.5}
+#startConditions .start-fields{gap:0;margin-top:26px;border:1px solid #c7d4e3;border-radius:16px;background:#f7f8fa}
+#startConditions .start-location-card,#startConditions .start-meal-field,#startConditions .start-choice-field{box-shadow:none;border-color:#c7d4e3}
+#startConditions .start-location-card{min-height:250px;border:0;border-right:1px solid #c7d4e3;border-bottom:1px solid #c7d4e3;border-radius:15px 0 0 0}
+#startConditions .start-location-card[data-region-theme="zhongli"],#startConditions .start-location-card[data-region-theme="taoyuan"]{background:#f7dac8}
+#startConditions .start-location-card[data-region-theme="metro"]{background:#d9eafa}
+#startConditions .start-location-card[data-region-theme]:hover{filter:brightness(.97);box-shadow:none}
+#startConditions .start-location-card::after{opacity:.12}
+#startConditions .start-location-card .start-field-label,#startConditions .start-location-card .start-place-badge,#startConditions .start-location-card .start-location-hint{color:#182438}
+#startConditions .start-location-card .start-place-badge{font-size:clamp(32px,4.4vw,48px);letter-spacing:0;line-height:1.18}
+#startConditions .start-location-hint{text-decoration-color:#657a93}
+#startConditions .start-meal-field{min-width:0;border:0;border-bottom:1px solid #c7d4e3;border-radius:0 15px 0 0;background:#fff}
+#startConditions .start-choice-field{min-width:0;padding:20px;background:#f7f8fa}
+#startConditions .start-choice-field:nth-of-type(2){border:0;border-right:1px solid #c7d4e3;border-radius:0 0 0 15px}
+#startConditions .start-choice-field:nth-of-type(3){border:0;border-radius:0 0 15px 0}
+#startConditions .start-field-label{color:#34445b;font-size:16px;font-weight:800;letter-spacing:.02em}
+#startConditions .start-choice-field .price-trigger{border:1px solid #bccada;background:white;border-radius:9px}
+#startConditions .start-choice-field .price-trigger:hover{border-color:#7189a8}
+#startConditions .start-price-range-detail:not(:empty){padding:0 12px 10px;color:#31445f}
+#startConditions #startConfirm{width:min(100%,260px);min-height:56px;margin-top:26px;border-color:#e85f30;border-radius:10px;background:#d84923;color:#fff;box-shadow:none}
+#startConditions #startConfirm:hover{background:#b93819}
+#startConditions .start-back:focus-visible,#startConditions #startConfirm:focus-visible,#startConditions .start-location-card:focus-visible,#startConditions .price-trigger:focus-visible{outline:3px solid #ffc597;outline-offset:3px}
+@media(max-width:720px){#startConditions{padding:20px 14px}#startConditions>h2{margin-top:16px;font-size:27px}#startConditions>p{font-size:14px}#startConditions .start-fields{gap:0;margin-top:20px}#startConditions .start-location-card{min-height:230px;padding:15px 10px}#startConditions .start-location-card .start-place-badge{font-size:clamp(18px,5.8vw,25px);margin:12px 0 10px}#startConditions .start-location-hint{font-size:12px;line-height:1.45}#startConditions .start-meal-field{padding:10px 4px}#startConditions .start-choice-field{padding:12px 8px}#startConditions .start-field-label{font-size:14px;letter-spacing:0}#startConditions #startConfirm{margin-top:20px}}
 </style>
 </head>
 <body>
 <header><div class="top"><div class="brand"><button type="button" class="logo" id="homeButton" aria-label="回到主畫面" title="回到主畫面"><svg viewBox="0 0 24 24" width="25" height="25" fill="#ffd6ad" xmlns="http://www.w3.org/2000/svg"><path d="M15.7 2.2c-.3 1.4-1.3 2.6-2.8 2.8-.1-1.5.8-2.8 2.8-2.8ZM12 6.8c1.1 0 2-.9 3.8-.9 2.6 0 4.2 2 4.2 4.7 0 4-3 9.4-5.5 9.4-1 0-1.5-.6-2.5-.6s-1.5.6-2.5.6C7 20 4 14.6 4 10.6c0-2.7 1.6-4.7 4.2-4.7 1.8 0 2.7.9 3.8.9Z"/></svg></button><div><strong>今天吃什麼</strong><small>MY FOOD POCKET LIST</small></div></div><div id="editorMenuShell" class="editor-menu-shell" hidden><button type="button" id="editorAvatarButton" class="editor-avatar-button" aria-label="查看本人可編輯的店家" aria-pressed="false"><span id="editorMenuIcon" class="editor-menu-trigger-icon" aria-hidden="true"></span></button><details id="editorMenu" class="editor-menu"><summary id="editorMenuTrigger" aria-label="選擇其他編輯者"><span class="editor-menu-trigger-label">編輯</span><span class="editor-menu-chevron" aria-hidden="true"></span></summary><div id="headerAvatars" class="header-avatars" role="group" aria-label="依編輯者篩選店家"></div></details></div></div></header>
-<main><details class="updates"><summary>網站更新紀錄 · 最新 v90<br><span class="updates-latest">2026-12-03 05:35（台灣時間） · 美化站牌與抽選條件</span></summary><div class="backup-actions" aria-label="資料備份"><button type="button" id="exportBtn">匯出備份</button><button type="button" id="importBtn">匯入備份</button><input id="importFile" type="file" accept="application/json,.json" hidden></div><p class="updates-note">時間以台灣時間顯示；v1–v46 為上線時間，v47–v57 及 v59–v90 為紀錄建立時間。</p><ol>
+<main><details class="updates"><summary>網站更新紀錄 · 最新 v91<br><span class="updates-latest">2026-12-03 05:44（台灣時間） · 重新設計抽選條件</span></summary><div class="backup-actions" aria-label="資料備份"><button type="button" id="exportBtn">匯出備份</button><button type="button" id="importBtn">匯入備份</button><input id="importFile" type="file" accept="application/json,.json" hidden></div><p class="updates-note">時間以台灣時間顯示；v1–v46 為上線時間，v47–v57 及 v59–v91 為紀錄建立時間。</p><ol>
+<li><strong>v91</strong><time datetime="2026-12-02T21:44:25Z">2026-12-03 05:44</time>重新設計抽選條件區的配色與版面。</li>
 <li><strong>v90</strong><time datetime="2026-12-02T21:35:54Z">2026-12-03 05:35</time>調整捷運站牌路線色、上車按鈕與抽選條件的視覺層次。</li>
 <li><strong>v89</strong><time datetime="2026-12-02T20:22:38Z">2026-12-03 04:22</time>優化手機用餐時段的文字與選取狀態。</li>
 <li><strong>v88</strong><time datetime="2026-12-02T20:11:09Z">2026-12-03 04:11</time>調整用餐時段、條件確認彈窗與抽選結果排版。</li>
