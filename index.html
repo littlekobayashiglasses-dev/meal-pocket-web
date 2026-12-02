@@ -549,11 +549,28 @@ dialog .field:not([type="file"]):hover,dialog textarea:hover,dialog select:not(.
 #startChoice .start-choice:focus-visible{outline:3px solid #1457cc;outline-offset:3px}
 @media(max-width:720px){#startChoice .start-choices{grid-template-columns:1fr;gap:10px;margin-top:18px}#startChoice .start-choice{min-height:94px;padding:16px;grid-template-columns:46px minmax(0,1fr);column-gap:13px}#startChoice .start-choice::before{width:46px;height:46px;background-size:25px}#startChoice .start-choice strong{font-size:17px}#startChoice .start-choice span{font-size:13px}}
 @media(prefers-reduced-motion:reduce){#startChoice .start-choice{transition:none}#startChoice .start-choice:hover{transform:none}}
+
+/* Two adjoining choices: matching diagonal edges keep the whole surface interactive. */
+#startChoice .start-choices{grid-template-columns:repeat(2,minmax(0,1fr));gap:0;overflow:hidden;border:1px solid #dce3ef;border-radius:16px;background:#f8fafc}
+#startChoice .start-choice{position:relative;width:110%;min-width:0;min-height:136px;border:0;border-radius:0;box-shadow:none;transition:background-color .18s ease,color .18s ease;transform:none}
+#startChoice #startByArea{z-index:1;padding-right:clamp(34px,5vw,70px);clip-path:polygon(0 0,100% 0,81.818% 100%,0 100%);background:#fff2ec;color:#81361f;box-shadow:none}
+#startChoice #startBrowse{margin-left:-10%;padding-left:clamp(44px,6vw,84px);clip-path:polygon(18.182% 0,100% 0,100% 100%,0 100%);background:#eef5fc;color:#20395b}
+#startChoice #startByArea::before{background-color:#f9dfd2;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%23923e27' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 28s8-7.8 8-15a8 8 0 1 0-16 0c0 7.2 8 15 8 15Z'/%3E%3Ccircle cx='16' cy='13' r='2.7'/%3E%3C/svg%3E")}
+#startChoice #startByArea span{color:#6f4a3f}
+#startChoice #startBrowse span{color:#465d79}
+#startChoice #startByArea:hover,#startChoice #startByArea:focus-visible{background:#f8d8c9;color:#702b19;box-shadow:none;transform:none}
+#startChoice #startBrowse:hover,#startChoice #startBrowse:focus-visible{background:#dbeafa;color:#132d50;box-shadow:none;transform:none}
+#startChoice .start-choices:has(.start-choice:focus-visible){outline:3px solid #1457cc;outline-offset:3px}
+#startChoice .start-choice:focus-visible{outline:none}
+@media(max-width:720px){#startChoice .start-choices{display:flex;flex-direction:column;gap:0}#startChoice .start-choice{width:100%;min-height:106px}#startChoice #startByArea{padding:16px 16px 24px;clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),0 100%)}#startChoice #startBrowse{margin:-12px 0 0;padding:24px 16px 16px;clip-path:polygon(0 12px,100% 0,100% 100%,0 100%)}}
+@media(prefers-reduced-motion:reduce){#startChoice .start-choice{transition:none}}
+
 </style>
 </head>
 <body>
 <header><div class="top"><div class="brand"><button type="button" class="logo" id="homeButton" aria-label="回到主畫面" title="回到主畫面"><svg viewBox="0 0 24 24" width="25" height="25" fill="#ffd6ad" xmlns="http://www.w3.org/2000/svg"><path d="M15.7 2.2c-.3 1.4-1.3 2.6-2.8 2.8-.1-1.5.8-2.8 2.8-2.8ZM12 6.8c1.1 0 2-.9 3.8-.9 2.6 0 4.2 2 4.2 4.7 0 4-3 9.4-5.5 9.4-1 0-1.5-.6-2.5-.6s-1.5.6-2.5.6C7 20 4 14.6 4 10.6c0-2.7 1.6-4.7 4.2-4.7 1.8 0 2.7.9 3.8.9Z"/></svg></button><div><strong>今天吃什麼</strong><small>MY FOOD POCKET LIST</small></div></div><div id="editorMenuShell" class="editor-menu-shell" hidden><button type="button" id="editorAvatarButton" class="editor-avatar-button" aria-label="查看本人可編輯的店家" aria-pressed="false"><span id="editorMenuIcon" class="editor-menu-trigger-icon" aria-hidden="true"></span></button><details id="editorMenu" class="editor-menu"><summary id="editorMenuTrigger" aria-label="選擇其他編輯者"><span class="editor-menu-trigger-label">編輯</span><span class="editor-menu-chevron" aria-hidden="true"></span></summary><div id="headerAvatars" class="header-avatars" role="group" aria-label="依編輯者篩選店家"></div></details></div></div></header>
-<main><details class="updates"><summary>網站更新紀錄 · 最新 v85<br><span class="updates-latest">2026-12-03 03:37（台灣時間） · 美化找店與抽選條件</span></summary><div class="backup-actions" aria-label="資料備份"><button type="button" id="exportBtn">匯出備份</button><button type="button" id="importBtn">匯入備份</button><input id="importFile" type="file" accept="application/json,.json" hidden></div><p class="updates-note">時間以台灣時間顯示；v1–v46 為上線時間，v47–v57 及 v59–v85 為紀錄建立時間。</p><ol>
+<main><details class="updates"><summary>網站更新紀錄 · 最新 v86<br><span class="updates-latest">2026-12-03 03:45（台灣時間） · 調整找店入口</span></summary><div class="backup-actions" aria-label="資料備份"><button type="button" id="exportBtn">匯出備份</button><button type="button" id="importBtn">匯入備份</button><input id="importFile" type="file" accept="application/json,.json" hidden></div><p class="updates-note">時間以台灣時間顯示；v1–v46 為上線時間，v47–v57 及 v59–v86 為紀錄建立時間。</p><ol>
+<li><strong>v86</strong><time datetime="2026-12-02T19:45:40Z">2026-12-03 03:45</time>找店入口改為淺色斜切選項，指向時顯示色彩回饋。</li>
 <li><strong>v85</strong><time datetime="2026-12-02T19:37:12Z">2026-12-03 03:37</time>調整找店入口與抽選條件的視覺層次及手機排版。</li>
 <li><strong>v84</strong><time datetime="2026-12-02T12:09:25Z">2026-12-02 20:09</time>捷運圖依視窗切換站名與編號，調整站牌及時段指針。</li>
 <li><strong>v83</strong><time datetime="2026-12-02T12:01:01Z">2026-12-02 20:01</time>地圖改為可點亮區域，恢復時段指針並調整抽選條件排版。</li>
