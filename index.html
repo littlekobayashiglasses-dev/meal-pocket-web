@@ -1023,11 +1023,29 @@ dialog .field:not([type="file"]):hover,dialog textarea:hover,dialog select:not(.
 /* Keep the round status control still while the bar and its guidance sit closer together. */
 #startConditions #startMealClock{transform:translateY(-4px)}
 #startConditions .start-meal-hint{grid-column:1;grid-row:2;align-self:start;margin:-10px 0 0;color:#526984;font-size:12px;line-height:1.4}
+/* Give the mobile route markers and their controls distinct breathing room. */
+@media(max-width:680px){
+ #startConditions .start-location-card,#startConditions .start-meal-field,#startConditions .start-choice-field{padding:18px 14px 18px 54px}
+ #startConditions .start-location-card::before,#startConditions .start-meal-field::before,#startConditions .start-choice-field::before{left:10px;top:18px;width:30px;height:30px}
+ #startConditions .start-location-card::after,#startConditions .start-meal-field::after,#startConditions .start-choice-field::after{left:23.5px}
+ #startConditions .start-location-card::after{top:34px}
+ #startConditions .start-choice-field:has(#startCategoryLabel)::after{height:34px}
+ #startConditions .start-location-card .start-field-label,#startConditions .start-field-label{margin-bottom:8px}
+ #startConditions .start-location-card .start-place-badge{margin-right:8px}
+ #startConditions .start-location-hint{display:inline-block}
+ #startConditions .start-meal-control{grid-template-columns:minmax(0,224px) 44px;gap:0 8px}
+ #startConditions #startMealClock{min-width:0;grid-template-columns:repeat(4,minmax(0,1fr))}
+ #startConditions #startMealClock .start-meal-segment,#startConditions #startMealClock .start-meal-segment:last-child{min-width:0}
+ #startConditions .start-meal-hint{margin:-6px 0 0}
+ #startConditions .start-price-range-detail:not(:empty){padding-left:54px;padding-right:14px}
+ #startConditions .start-price-range-detail:not(:empty)::before{left:23.5px}
+}
 </style>
 </head>
 <body>
 <header><div class="top"><div class="brand"><button type="button" class="logo" id="homeButton" aria-label="回到主畫面" title="回到主畫面"><svg viewBox="0 0 24 24" width="25" height="25" fill="#ffd6ad" xmlns="http://www.w3.org/2000/svg"><path d="M15.7 2.2c-.3 1.4-1.3 2.6-2.8 2.8-.1-1.5.8-2.8 2.8-2.8ZM12 6.8c1.1 0 2-.9 3.8-.9 2.6 0 4.2 2 4.2 4.7 0 4-3 9.4-5.5 9.4-1 0-1.5-.6-2.5-.6s-1.5.6-2.5.6C7 20 4 14.6 4 10.6c0-2.7 1.6-4.7 4.2-4.7 1.8 0 2.7.9 3.8.9Z"/></svg></button><div><strong>今天吃什麼</strong><small>MY FOOD POCKET LIST</small></div></div><div id="editorMenuShell" class="editor-menu-shell" hidden><button type="button" id="editorAvatarButton" class="editor-avatar-button" aria-label="查看本人可編輯的店家" aria-pressed="false"><span id="editorMenuIcon" class="editor-menu-trigger-icon" aria-hidden="true"></span></button><details id="editorMenu" class="editor-menu"><summary id="editorMenuTrigger" aria-label="選擇其他編輯者"><span class="editor-menu-trigger-label">編輯</span><span class="editor-menu-chevron" aria-hidden="true"></span></summary><div id="headerAvatars" class="header-avatars" role="group" aria-label="依編輯者篩選店家"></div></details></div></div></header>
-<main><details class="updates"><summary>網站更新紀錄 · 最新 v104<br><span class="updates-latest">2026-12-03 18:22（台灣時間） · 優化首頁選項覆蓋效果</span></summary><div class="backup-actions" aria-label="資料備份"><button type="button" id="exportBtn">匯出備份</button><button type="button" id="importBtn">匯入備份</button><input id="importFile" type="file" accept="application/json,.json" hidden></div><p class="updates-note">時間以台灣時間顯示；v1–v46 為上線時間，v47–v57 及 v59–v104 為紀錄建立時間。</p><ol>
+<main><details class="updates"><summary>網站更新紀錄 · 最新 v105<br><span class="updates-latest">2026-12-03 18:50（台灣時間） · 調整手機條件排版</span></summary><div class="backup-actions" aria-label="資料備份"><button type="button" id="exportBtn">匯出備份</button><button type="button" id="importBtn">匯入備份</button><input id="importFile" type="file" accept="application/json,.json" hidden></div><p class="updates-note">時間以台灣時間顯示；v1–v46 為上線時間，v47–v57 及 v59–v105 為紀錄建立時間。</p><ol>
+<li><strong>v105</strong><time datetime="2026-12-03T10:50:56Z">2026-12-03 18:50</time>調整手機版抽選條件的間距與對齊。</li>
 <li><strong>v104</strong><time datetime="2026-12-03T10:22:29Z">2026-12-03 18:22</time>優化窄版首頁選項覆蓋動畫與操作。</li>
 <li><strong>v103</strong><time datetime="2026-12-03T10:12:46Z">2026-12-03 18:12</time>修正手機選項覆蓋動畫，調整步驟箭頭與文字排版。</li>
 <li><strong>v102</strong><time datetime="2026-12-03T10:01:31Z">2026-12-03 18:01</time>優化手機操作、地圖標示及抽選介面。</li>
