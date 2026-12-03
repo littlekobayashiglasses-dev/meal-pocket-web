@@ -906,6 +906,8 @@ dialog .field:not([type="file"]):hover,dialog textarea:hover,dialog select:not(.
  #startConditions .start-location-card::after{top:26px}
  #startConditions .start-choice-field:has(#startCategoryLabel)::after{height:26px}
 }
+/* Keep the desktop journey ticket close to the width its controls need. */
+@media (min-width:721px){#startPanel:has(#startConditions:not([hidden])){max-width:860px;margin-left:auto;margin-right:auto}}
 /* Price surfaces echo each medal while keeping the icon's own colored tile. */
 #startPriceTrigger,#startPriceOptions .price-option{--medal-surface:#f7f9fc}
 #startPriceTrigger:has(.copper),#startPriceOptions [data-start-price="copper"]{--medal-surface:#fff1e9}
@@ -921,7 +923,8 @@ dialog .field:not([type="file"]):hover,dialog textarea:hover,dialog select:not(.
 </head>
 <body>
 <header><div class="top"><div class="brand"><button type="button" class="logo" id="homeButton" aria-label="回到主畫面" title="回到主畫面"><svg viewBox="0 0 24 24" width="25" height="25" fill="#ffd6ad" xmlns="http://www.w3.org/2000/svg"><path d="M15.7 2.2c-.3 1.4-1.3 2.6-2.8 2.8-.1-1.5.8-2.8 2.8-2.8ZM12 6.8c1.1 0 2-.9 3.8-.9 2.6 0 4.2 2 4.2 4.7 0 4-3 9.4-5.5 9.4-1 0-1.5-.6-2.5-.6s-1.5.6-2.5.6C7 20 4 14.6 4 10.6c0-2.7 1.6-4.7 4.2-4.7 1.8 0 2.7.9 3.8.9Z"/></svg></button><div><strong>今天吃什麼</strong><small>MY FOOD POCKET LIST</small></div></div><div id="editorMenuShell" class="editor-menu-shell" hidden><button type="button" id="editorAvatarButton" class="editor-avatar-button" aria-label="查看本人可編輯的店家" aria-pressed="false"><span id="editorMenuIcon" class="editor-menu-trigger-icon" aria-hidden="true"></span></button><details id="editorMenu" class="editor-menu"><summary id="editorMenuTrigger" aria-label="選擇其他編輯者"><span class="editor-menu-trigger-label">編輯</span><span class="editor-menu-chevron" aria-hidden="true"></span></summary><div id="headerAvatars" class="header-avatars" role="group" aria-label="依編輯者篩選店家"></div></details></div></div></header>
-<main><details class="updates"><summary>網站更新紀錄 · 最新 v95<br><span class="updates-latest">2026-12-03 15:09（台灣時間） · 精簡抽選條件與結果動畫</span></summary><div class="backup-actions" aria-label="資料備份"><button type="button" id="exportBtn">匯出備份</button><button type="button" id="importBtn">匯入備份</button><input id="importFile" type="file" accept="application/json,.json" hidden></div><p class="updates-note">時間以台灣時間顯示；v1–v46 為上線時間，v47–v57 及 v59–v95 為紀錄建立時間。</p><ol>
+<main><details class="updates"><summary>網站更新紀錄 · 最新 v96<br><span class="updates-latest">2026-12-03 16:23（台灣時間） · 調整電腦版條件寬度</span></summary><div class="backup-actions" aria-label="資料備份"><button type="button" id="exportBtn">匯出備份</button><button type="button" id="importBtn">匯入備份</button><input id="importFile" type="file" accept="application/json,.json" hidden></div><p class="updates-note">時間以台灣時間顯示；v1–v46 為上線時間，v47–v57 及 v59–v96 為紀錄建立時間。</p><ol>
+<li><strong>v96</strong><time datetime="2026-12-03T08:23:00Z">2026-12-03 16:23</time>縮減電腦版抽選條件區的空白。</li>
 <li><strong>v95</strong><time datetime="2026-12-03T07:09:00Z">2026-12-03 15:09</time>精簡條件間距，調整獎牌與路線配色，加入抽選動畫及捷運選站切換。</li>
 <li><strong>v94</strong><time datetime="2026-12-02T22:25:14Z">2026-12-03 06:25</time>調整時段注水與圖示動畫，補上條件路線連線。</li>
 <li><strong>v93</strong><time datetime="2026-12-02T22:13:41Z">2026-12-03 06:13</time>用餐時段改為四格漸層長條與動態圖示。</li>
