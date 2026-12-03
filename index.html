@@ -651,8 +651,8 @@ dialog .field:not([type="file"]):hover,dialog textarea:hover,dialog select:not(.
 #startChoice .choice-preview span{font-size:14px;line-height:1.45}
 #startChoice .start-choice strong,#startChoice .start-choice span,#startChoice .start-choice::before{transition:opacity .18s ease}
 @media(min-width:721px){#startChoice .start-choices:has(#startByArea:focus-visible) #startBrowse :is(strong,span),#startChoice .start-choices:has(#startByArea:focus-visible) #startBrowse::before,#startChoice .start-choices:has(#startBrowse:focus-visible) #startByArea :is(strong,span),#startChoice .start-choices:has(#startBrowse:focus-visible) #startByArea::before{opacity:0}}
-#startChoice .choice-preview-draw{padding-right:20%;background:#f8d8c9;color:#702b19;clip-path:polygon(0 0,55% 0,45% 100%,0 100%)}
-#startChoice .choice-preview-browse{padding-left:20%;background:#dbeafa;clip-path:polygon(55% 0,100% 0,100% 100%,45% 100%)}
+#startChoice .choice-preview-draw{padding-right:20%;background:#f3c5b1;color:#702b19;clip-path:polygon(0 0,55% 0,45% 100%,0 100%)}
+#startChoice .choice-preview-browse{padding-left:20%;background:#cfe4f8;clip-path:polygon(55% 0,100% 0,100% 100%,45% 100%)}
 #startChoice .start-choices:has(#startByArea:focus-visible) .choice-preview-draw{opacity:1;visibility:visible;clip-path:polygon(0 0,84% 0,74% 100%,0 100%);transition-delay:0s}
 #startChoice .start-choices:has(#startBrowse:focus-visible) .choice-preview-browse{opacity:1;visibility:visible;clip-path:polygon(26% 0,100% 0,100% 100%,16% 100%);transition-delay:0s}
 @media(hover:hover) and (pointer:fine) and (min-width:721px){
@@ -1027,7 +1027,8 @@ dialog .field:not([type="file"]):hover,dialog textarea:hover,dialog select:not(.
 </head>
 <body>
 <header><div class="top"><div class="brand"><button type="button" class="logo" id="homeButton" aria-label="回到主畫面" title="回到主畫面"><svg viewBox="0 0 24 24" width="25" height="25" fill="#ffd6ad" xmlns="http://www.w3.org/2000/svg"><path d="M15.7 2.2c-.3 1.4-1.3 2.6-2.8 2.8-.1-1.5.8-2.8 2.8-2.8ZM12 6.8c1.1 0 2-.9 3.8-.9 2.6 0 4.2 2 4.2 4.7 0 4-3 9.4-5.5 9.4-1 0-1.5-.6-2.5-.6s-1.5.6-2.5.6C7 20 4 14.6 4 10.6c0-2.7 1.6-4.7 4.2-4.7 1.8 0 2.7.9 3.8.9Z"/></svg></button><div><strong>今天吃什麼</strong><small>MY FOOD POCKET LIST</small></div></div><div id="editorMenuShell" class="editor-menu-shell" hidden><button type="button" id="editorAvatarButton" class="editor-avatar-button" aria-label="查看本人可編輯的店家" aria-pressed="false"><span id="editorMenuIcon" class="editor-menu-trigger-icon" aria-hidden="true"></span></button><details id="editorMenu" class="editor-menu"><summary id="editorMenuTrigger" aria-label="選擇其他編輯者"><span class="editor-menu-trigger-label">編輯</span><span class="editor-menu-chevron" aria-hidden="true"></span></summary><div id="headerAvatars" class="header-avatars" role="group" aria-label="依編輯者篩選店家"></div></details></div></div></header>
-<main><details class="updates"><summary>網站更新紀錄 · 最新 v103<br><span class="updates-latest">2026-12-03 18:12（台灣時間） · 修正手機覆蓋動畫與步驟箭頭</span></summary><div class="backup-actions" aria-label="資料備份"><button type="button" id="exportBtn">匯出備份</button><button type="button" id="importBtn">匯入備份</button><input id="importFile" type="file" accept="application/json,.json" hidden></div><p class="updates-note">時間以台灣時間顯示；v1–v46 為上線時間，v47–v57 及 v59–v103 為紀錄建立時間。</p><ol>
+<main><details class="updates"><summary>網站更新紀錄 · 最新 v104<br><span class="updates-latest">2026-12-03 18:22（台灣時間） · 優化首頁選項覆蓋效果</span></summary><div class="backup-actions" aria-label="資料備份"><button type="button" id="exportBtn">匯出備份</button><button type="button" id="importBtn">匯入備份</button><input id="importFile" type="file" accept="application/json,.json" hidden></div><p class="updates-note">時間以台灣時間顯示；v1–v46 為上線時間，v47–v57 及 v59–v104 為紀錄建立時間。</p><ol>
+<li><strong>v104</strong><time datetime="2026-12-03T10:22:29Z">2026-12-03 18:22</time>優化窄版首頁選項覆蓋動畫與操作。</li>
 <li><strong>v103</strong><time datetime="2026-12-03T10:12:46Z">2026-12-03 18:12</time>修正手機選項覆蓋動畫，調整步驟箭頭與文字排版。</li>
 <li><strong>v102</strong><time datetime="2026-12-03T10:01:31Z">2026-12-03 18:01</time>優化手機操作、地圖標示及抽選介面。</li>
 <li><strong>v101</strong><time datetime="2026-12-03T09:47:00Z">2026-12-03 17:47</time>調整地圖地名標示、步驟箭頭及手機版操作。</li>
@@ -1543,10 +1544,10 @@ const startChoiceSurface=document.querySelector('#startChoice .start-choices');
 let startChoiceTouch=null,startChoiceTimer=null,startChoiceCleanup=null;
 function clearStartChoiceTouch(){if(startChoiceTimer!==null)window.clearTimeout(startChoiceTimer);if(startChoiceCleanup!==null)window.clearTimeout(startChoiceCleanup);startChoiceTimer=null;startChoiceCleanup=null;startChoiceTouch=null;delete startChoiceSurface.dataset.touchPreview}
 function prepareStartChoiceTouch(event,choice){
- const isTouch=event.pointerType==='touch'||event.pointerType==='pen';
+ const isPointer=event.pointerType==='touch'||event.pointerType==='pen'||event.pointerType==='mouse';
  const narrow=window.matchMedia?window.matchMedia('(max-width: 720px)').matches:window.innerWidth<=720;
  const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- if(!isTouch||!narrow||reduced)return;
+ if(!isPointer||!narrow||reduced||event.button>0)return;
  clearStartChoiceTouch();startChoiceTouch={choice,pointerId:event.pointerId,started:Date.now()};startChoiceSurface.dataset.touchPreview=choice;
 }
 function finishStartChoiceTouch(event){if(startChoiceTouch&&startChoiceTouch.pointerId===event.pointerId)startChoiceCleanup=window.setTimeout(clearStartChoiceTouch,700)}
@@ -1554,8 +1555,8 @@ function activateStartChoice(event,choice,action){
  if(startChoiceTimer!==null)return;
  if(startChoiceTouch&&startChoiceTouch.choice===choice){
   if(startChoiceCleanup!==null)window.clearTimeout(startChoiceCleanup);startChoiceCleanup=null;
-  // Let the 420 ms expansion finish, even for browsers reporting click detail 0.
-  startChoiceTimer=window.setTimeout(()=>{clearStartChoiceTouch();action()},Math.max(100,440-(Date.now()-startChoiceTouch.started)));return;
+  // Finish the 420 ms expansion, then let the selected preview remain visible.
+  startChoiceTimer=window.setTimeout(()=>{clearStartChoiceTouch();action()},Math.max(180,600-(Date.now()-startChoiceTouch.started)));return;
  }
  clearStartChoiceTouch();action();
 }
