@@ -36,7 +36,8 @@
   bar.setAttribute('aria-live', 'polite');
   bar.innerHTML = '<span class="cloud-dot" aria-hidden="true"></span><span class="cloud-message">正在連接共用清單…</span><span class="cloud-actions"></span>';
   const style = document.createElement('style');
-  style.textContent = '.cloud-status{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 20px;padding:12px 15px;border:1px solid #e8b8a7;border-radius:12px;background:#fff3ef;color:#652918;font-size:14px;line-height:1.55}.cloud-dot{width:9px;height:9px;border-radius:50%;background:#c94723;flex:none}.cloud-message{flex:1;min-width:180px}.cloud-actions{display:flex;gap:8px;flex-wrap:wrap}.cloud-actions button,.cloud-actions a{border:1px solid #c94723;border-radius:8px;background:#fff;color:#9c331b;padding:6px 10px;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}.cloud-actions input{min-width:0;max-width:100%;flex:1 1 220px;border:1px solid #c94723;border-radius:8px;background:#fff;color:#222;padding:7px 10px;font:inherit}.cloud-link-error{flex-basis:100%;color:#8a2410}.cloud-status[data-error="true"]{border-color:#9c331b;background:#fff0eb;color:#652918}.cloud-status[data-error="true"] .cloud-dot{background:#9c331b}';
+  style.textContent = '.cloud-status{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;max-width:1200px;margin:12px auto 0;padding:10px 0 0;border-top:1px solid #3e404b;color:#e1e2e9;font-size:13px;line-height:1.5}.cloud-dot{width:8px;height:8px;border-radius:50%;background:#e78e6d;flex:none}.cloud-message{flex:1 1 230px;min-width:0;overflow-wrap:anywhere}.cloud-actions{display:flex;align-items:center;gap:7px;flex:0 1 auto;flex-wrap:wrap;min-width:0;max-width:100%}.cloud-actions button,.cloud-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:36px;border:1px solid #737784;border-radius:8px;background:#22232a;color:#f6f6fa;padding:6px 10px;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}.cloud-actions button:hover,.cloud-actions a:hover{background:#373943;border-color:#b4b7c3}.cloud-actions button:focus-visible,.cloud-actions a:focus-visible,.cloud-actions input:focus-visible{outline:3px solid #f0b25e;outline-offset:2px}.cloud-actions input{min-width:0;max-width:100%;flex:1 1 220px;border:1px solid #abb4c7;border-radius:8px;background:#fff;color:#1d2430;padding:7px 10px;font:inherit}.cloud-link-error{flex-basis:100%;color:#ffd0c2}.cloud-status[data-error="true"]{color:#ffd9cd}.cloud-status[data-error="true"] .cloud-dot{background:#ffad91}@media(max-width:720px){.cloud-status{margin-top:10px;padding-top:9px;gap:7px 9px}.cloud-message{flex-basis:calc(100% - 20px)}.cloud-actions{width:100%}.cloud-actions button,.cloud-actions a{min-height:40px}.cloud-actions input{flex-basis:100%}}';
+  style.textContent += '.cloud-toggle{display:none}@media(max-width:720px){header .top{gap:4px}.cloud-toggle{display:inline-flex;align-items:center;justify-content:center;gap:4px;flex:0 0 auto;min-width:44px;min-height:44px;padding:4px;border:0;border-radius:8px;background:transparent;color:#e1e2e9;font:inherit;font-size:12px;cursor:pointer}.cloud-toggle::after{content:"";width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(225deg)}.cloud-toggle[aria-expanded="false"]::after{transform:rotate(45deg)}.cloud-toggle:focus-visible{outline:3px solid #f0b25e;outline-offset:1px}.cloud-toggle:disabled{opacity:.65;cursor:default}.cloud-status[data-collapsed="true"]{display:none}}';
   style.textContent += 'html[data-list-role="viewer"] .newBtn,html[data-list-role="viewer"] #addPlace,html[data-list-role="viewer"] #importBtn,html[data-list-role="viewer"] [data-edit],html[data-list-role="viewer"] [data-delete],html[data-list-role="collaborator"] #addPlace,html[data-list-role="collaborator"] #importBtn,html[data-list-role="collaborator"] [data-delete]{display:none!important}html[data-list-role="viewer"] .favorite:disabled,html[data-list-role="viewer"] .rating-btn:disabled{cursor:default;opacity:.8}';
   document.head.appendChild(style);
   function applyPermissions() {
@@ -45,7 +46,31 @@
   }
   new MutationObserver(applyPermissions).observe(document.body, {childList:true, subtree:true});
   const main = document.querySelector('main');
-  main.prepend(bar);
+  const header = document.querySelector('header'), headerTop = header.querySelector('.top');
+  header.append(bar);
+  bar.id = 'cloudStatus';
+  const statusToggle = document.createElement('button');
+  statusToggle.type = 'button'; statusToggle.className = 'cloud-toggle';
+  statusToggle.setAttribute('aria-controls', 'cloudStatus');
+  headerTop.append(statusToggle);
+  function setStatusExpanded(expanded) {
+    const forced = bar.dataset.error === 'true';
+    const shown = forced || expanded;
+    bar.dataset.collapsed = String(!shown);
+    statusToggle.setAttribute('aria-expanded', String(shown));
+    statusToggle.setAttribute('aria-label', shown ? '收合連線狀態' : '展開連線狀態');
+    statusToggle.textContent = '';
+    statusToggle.disabled = forced;
+  }
+  // The collapsed state is applied by CSS only on narrow screens.
+  setStatusExpanded(false);
+  statusToggle.addEventListener('click', () => {
+    if (bar.dataset.error !== 'true') setStatusExpanded(bar.dataset.collapsed === 'true');
+  });
+  headerTop.addEventListener('click', event => {
+    if (!window.matchMedia?.('(max-width: 720px)').matches || event.defaultPrevented || event.target?.closest?.('button,a,input,select,textarea,summary,details,[contenteditable]')) return;
+    if (bar.dataset.error !== 'true') setStatusExpanded(bar.dataset.collapsed === 'true');
+  });
   const message = bar.querySelector('.cloud-message'), actions = bar.querySelector('.cloud-actions');
   function oldPendingBackups() {
     const backups = [];
@@ -61,7 +86,9 @@
     return backups;
   }
   function display(text, error = false, buttons = []) {
-    message.textContent = text; bar.dataset.error = String(error); actions.replaceChildren();
+    message.textContent = text; bar.dataset.error = String(error);
+    if (error) setStatusExpanded(true); else { statusToggle.disabled = false; }
+    actions.replaceChildren();
     const oldBackups = oldPendingBackups();
     const backupButtons = oldBackups.map((data, index) => ({
       label: '下載舊版未同步備份' + (oldBackups.length > 1 ? ' ' + (index + 1) : ''),
@@ -113,7 +140,7 @@
     const a = document.createElement('a'); a.href = url; a.download = filename; a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
-  function lockUI(locked) { document.querySelector('header').inert = locked; for (const child of main.children) if (child !== bar) child.inert = locked; }
+  function lockUI(locked) { headerTop.inert = locked; for (const child of main.children) child.inert = locked; }
   lockUI(true);
   const infoNote = document.querySelector('.footnote');
   if (infoNote) infoNote.textContent = '共用連結可查看清單，只有持有私人編輯連結的人可以修改，無須登入。';
